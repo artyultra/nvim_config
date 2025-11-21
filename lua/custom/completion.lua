@@ -23,6 +23,7 @@ local kind_formatter = lspkind.cmp_format({
 		gh_issues = "[issues]",
 		tn = "[TabNine]",
 		eruby = "[erb]",
+		supermaven = "[SM]",
 	},
 })
 
@@ -109,4 +110,10 @@ cmp.setup.filetype({ "sql" }, {
 		{ name = "vim-dadbod-completion" },
 		{ name = "buffer" },
 	},
+})
+
+vim.api.nvim_set_hl(0, "SupermavenSuggestion", {
+	fg = "#ffffff",
+	italic = true,
+	bg = "NONE",
 })

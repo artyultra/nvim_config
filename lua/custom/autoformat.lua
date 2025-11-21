@@ -34,6 +34,7 @@ local setup = function()
 			["markdown.mdx"] = { "prettierd" },
 			["graphql"] = { "prettierd" },
 			["handlebars"] = { "prettierd" },
+			["python"] = { "ruff_format" },
 		},
 	})
 
@@ -50,6 +51,7 @@ local setup = function()
 		group = vim.api.nvim_create_augroup("custom-conform", { clear = true }),
 		callback = function(args)
 			local ft = vim.bo.filetype
+			print("Formatting filetype: " .. ft)
 			if ft == "blade" then
 				require("conform").format({
 					bufnr = args.buf,

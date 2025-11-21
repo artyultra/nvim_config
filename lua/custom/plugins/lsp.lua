@@ -66,8 +66,6 @@ return {
 				capabilities = require("cmp_nvim_lsp").default_capabilities()
 			end
 
-			local lspconfig = require("lspconfig")
-
 			local servers = {
 				bashls = true,
 				gopls = {
@@ -96,12 +94,16 @@ return {
 				templ = true,
 				taplo = true,
 				intelephense = true,
-
-				pyright = true,
-				ruff = { manual_install = true },
-				-- mojo = { manual_install = true },
-
-				-- Enabled biome formatting, turn off all the other ones generally
+				basedpyright = {
+					settings = {
+						basedpyright = {
+							typeCheckingMode = "off",
+							reportUnknownParameterType = false,
+							reportMissingParameterType = false,
+						},
+					},
+				},
+				ruff = true,
 				biome = true,
 				-- ts_ls = {
 				--   root_dir = require("lspconfig").util.root_pattern "package.json",
@@ -112,6 +114,7 @@ return {
 				-- },
 				vtsls = {
 					server_capabilities = {
+						filetypes = { "typescript", "typescriptreact" },
 						documentFormattingProvider = false,
 					},
 				},
@@ -239,6 +242,7 @@ return {
 				"lua_ls",
 				"delve",
 				"gopls",
+				"prettierd",
 				-- "tailwind-language-server",
 			}
 
@@ -253,7 +257,8 @@ return {
 					capabilities = capabilities,
 				}, config)
 
-				lspconfig[name].setup(config)
+				vim.lsp.config[name] = config
+				vim.lsp.enable(name)
 			end
 
 			local disable_semantic_tokens = {
@@ -311,12 +316,28 @@ return {
 			require("lsp_lines").setup()
 			vim.diagnostic.config({ virtual_text = true, virtual_lines = false })
 
+			-- Set default to only show warnings and errors (no hints)
+			vim.diagnostic.config({
+				virtual_text = {
+					severity = { min = vim.diagnostic.severity.WARN },
+				},
+				virtual_lines = false,
+			})
+
 			vim.keymap.set("", "<leader>l", function()
 				local config = vim.diagnostic.config() or {}
-				if config.virtual_text then
-					vim.diagnostic.config({ virtual_text = false, virtual_lines = true })
+				if config.virtual_lines then
+					-- Switch back to virtual text (warnings and errors only)
+					vim.diagnostic.config({
+						virtual_text = { severity = { min = vim.diagnostic.severity.WARN } },
+						virtual_lines = false,
+					})
 				else
-					vim.diagnostic.config({ virtual_text = true, virtual_lines = false })
+					-- Switch to lsp_lines
+					vim.diagnostic.config({
+						virtual_text = false,
+						virtual_lines = true,
+					})
 				end
 			end, { desc = "Toggle lsp_lines" })
 

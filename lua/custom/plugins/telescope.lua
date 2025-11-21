@@ -42,6 +42,11 @@ return {
 					cwd = vim.fn.stdpath("config"),
 				})
 			end)
+			keymap.set("n", "<LEADER>ae", function()
+				telescope.find_files({
+					cwd = vim.env.HOME .. "/.config/aerospace",
+				})
+			end)
 			keymap.set("n", "<LEADER>ni", function()
 				telescope.find_files({
 					cwd = "/etc/nixos",

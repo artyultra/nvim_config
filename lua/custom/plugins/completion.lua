@@ -15,40 +15,7 @@ return {
 				"supermaven-inc/supermaven-nvim",
 				config = function()
 					require("supermaven-nvim").setup({
-						filetypes = {
-							"env",
-							"dockerfile",
-							"html",
-							"javascript",
-							"json",
-							"lua",
-							"markdown",
-							"python",
-							"rust",
-							"toml",
-							"typescript",
-							"yaml",
-							"vue",
-							"xml",
-							"go",
-						},
-						settings = {
-							-- Enable diagnostics
-							diagnostics = true,
-							-- Enable formatting
-							formatting = true,
-							-- Enable schema completion
-							schema = true,
-							-- Enable the hover
-							hover = true,
-							-- Enable completion
-							completion = true,
-							-- Enable signature help
-							signatureHelp = true,
-							-- Enable code actions
-							codeActions = true,
-							-- Enable diagnostics
-						},
+						-- disable_inline_completion = true,
 					})
 				end,
 			},
