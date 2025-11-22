@@ -113,7 +113,7 @@ cmp.setup.filetype({ "sql" }, {
 })
 
 vim.api.nvim_set_hl(0, "SupermavenSuggestion", {
-	fg = "#ffffff",
+	fg = "#585858",
 	italic = true,
 	bg = "NONE",
 })
