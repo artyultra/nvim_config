@@ -1,4 +1,12 @@
 local setup = function()
+	-- Add filetypes
+	vim.filetype.add({
+		filename = {
+			[".zshrc"] = "zsh",
+			[".zshenv"] = "zsh",
+		},
+	})
+
 	-- Autoformatting Setup
 	local conform = require("conform")
 	conform.setup({
@@ -11,6 +19,10 @@ local setup = function()
 					"$FILENAME",
 					"-",
 				},
+			},
+			shfmt = {
+				-- tweak
+				prepend_args = { "-i", "2", "-bn", "-ci" },
 			},
 		},
 		formatters_by_ft = {
@@ -35,6 +47,9 @@ local setup = function()
 			["graphql"] = { "prettierd" },
 			["handlebars"] = { "prettierd" },
 			["python"] = { "ruff_format" },
+			["zsh"] = { "shfmt" },
+			["sh"] = { "shfmt" },
+			["zig"] = { "zigfmt" },
 		},
 	})
 

@@ -16,6 +16,7 @@ return {
 					border = "rounded",
 					win_options = {
 						winblend = 10,
+						winhighlight = "FloatTitle:OilTitle",
 					},
 				},
 				keymaps = {

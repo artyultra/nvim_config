@@ -68,6 +68,7 @@ return {
 
 			local servers = {
 				bashls = true,
+				zls = true,
 				gopls = {
 					manual_install = true,
 					settings = {
@@ -243,6 +244,7 @@ return {
 				"delve",
 				"gopls",
 				"prettierd",
+				"zls",
 				-- "tailwind-language-server",
 			}
 

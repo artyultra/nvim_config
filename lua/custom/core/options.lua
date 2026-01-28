@@ -2,6 +2,7 @@ vim.cmd("let g:netrw_liststyle = 3")
 
 local opt = vim.opt
 
+vim.api.nvim_set_hl(0, "MyOilTitle", { bg = "#504945" })
 opt.relativenumber = true
 opt.number = true
 vim.wo.fillchars = "eob: "

@@ -17,34 +17,28 @@ return {
 				["TERMINAL"] = "T",
 			}
 
+			local function truncate(str, max_width)
+				if #str > max_width then
+					return str:sub(1, max_width - 1) .. "…"
+				end
+				return str
+			end
+
 			-- Active statusline content
 			local function active_content()
 				local mode, mode_hl = statusline.section_mode({ trunc_width = 120 })
 				mode = mode_map[mode] or mode:sub(1, 1)
-
-				local git = statusline.section_git({ trunc_width = 75 })
-				local search = statusline.section_searchcount({ trunc_width = 20 })
-
 				local filename = vim.fn.expand("%:t")
-				local filetype = vim.bo.filetype or "text"
-				local encoding = vim.bo.fileencoding or vim.o.encoding or "utf-8"
 				local format = vim.bo.fileformat or "unix"
-				local fileinfo = string.format("%s %s[%s]", filetype, encoding, format)
+				local fileinfo = string.format("[%s]", format)
 				local location = string.format("%d:%d", vim.fn.line("."), vim.fn.col("."))
-
-				local file_section = filename
-				if filename ~= "" then
-					file_section = filename .. " | " .. fileinfo
-				else
-					file_section = fileinfo
-				end
 
 				return statusline.combine_groups({
 					{ hl = mode_hl, strings = { mode } },
-					{ hl = "MiniStatuslineDevinfo", strings = { git } },
+					{ hl = "zxkkk", strings = { truncate(filename, 15) } },
+					{ hl = "MiniStatuslineFileinfo", strings = { fileinfo } },
+					{ hl = "MiniStatuslineLocationInfo", strings = { location } },
 					"%=",
-					{ hl = "MiniStatuslineFileinfo", strings = { file_section } },
-					{ hl = mode_hl, strings = { search, location } },
 				})
 			end
 

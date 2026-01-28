@@ -6,13 +6,16 @@ vim.g.mapleader = " "
 --locals variables
 local keymap = vim.keymap -- for conciseness
 
+--show highlight cursor pos hightlight group
+keymap.set("n", "<leader>hi", vim.show_pos, { desc = "Show highlight groups" })
+
 --highlight selected text
 keymap.set("v", "<leader>se", '"xy/<C-r>x\\><CR>N')
 
 -- macros
 keymap.set("i", "jk", "<ESC>", { desc = "Exit insert mode with jk" })
 keymap.set("n", ";", ":", { desc = "move to command mode with ; instead of : " })
-keymap.set({ "n", "v" }, "'", '"', { desc = "for reg access" })
+-- keymap.set({ "n", "v" }, "'", '"', { desc = "for reg access" })
 keymap.set("n", "<C-s>", ":w<CR>")
 keymap.set("n", "<C-q>", ":q<CR>")
 keymap.set("n", "<LEADER><LEADER>q", ":q!<CR>")
@@ -53,11 +56,11 @@ vim.keymap.set("n", "<leader>cl", "<cmd>ColorschemeList<cr>", { desc = "List col
 --
 
 -- blackhole register
-vim.keymap.set({ "n", "v" }, "m", "d", { desc = "use m for cutting" })
-vim.keymap.set("n", "mm", "dd", { desc = "use mm for cutting" })
-vim.keymap.set({ "n", "v" }, "d", '"_d', { desc = "Delete to black hole" })
-vim.keymap.set({ "n", "v" }, "D", '"_D', { desc = "Delete to black hole" })
-vim.keymap.set({ "n", "v" }, "c", '"_c', { desc = "Change to black hole" })
-vim.keymap.set({ "n", "v" }, "C", '"_C', { desc = "Change to black hole" })
-vim.keymap.set({ "n", "v" }, "x", '"_x', { desc = "Delete char to black hole" })
-vim.keymap.set({ "n", "v" }, "X", '"_X', { desc = "Delete char to black hole" })
+-- vim.keymap.set({ "n", "v" }, "m", "d", { desc = "use m for cutting" })
+-- vim.keymap.set("n", "mm", "dd", { desc = "use mm for cutting" })
+-- vim.keymap.set({ "n", "v" }, "d", '"_d', { desc = "Delete to black hole" })
+-- vim.keymap.set({ "n", "v" }, "D", '"_D', { desc = "Delete to black hole" })
+-- vim.keymap.set({ "n", "v" }, "c", '"_c', { desc = "Change to black hole" })
+-- vim.keymap.set({ "n", "v" }, "C", '"_C', { desc = "Change to black hole" })
+-- vim.keymap.set({ "n", "v" }, "x", '"_x', { desc = "Delete char to black hole" })
+-- vim.keymap.set({ "n", "v" }, "X", '"_X', { desc = "Delete char to black hole" })
